@@ -1,0 +1,34 @@
+{
+  "id": "subject-control-hospitalario.paginas",
+  "ruta": "GET /pages",
+  "esperado": "HTTP 200, los cuatro ids de página; sin sesión 401",
+  "muta": "no",
+  "via": "núcleo /api/m (sesión interna semilla)",
+  "status": 200,
+  "ms": 5,
+  "body": {
+    "data": [
+      {
+        "id": "control-hospitalario.medical-file",
+        "path": "medical-file",
+        "permission": "subject.control-hospitalario.medical-file.read"
+      },
+      {
+        "id": "control-hospitalario.kiosk",
+        "path": "kiosk",
+        "permission": "subject.control-hospitalario.kiosk.read"
+      },
+      {
+        "id": "control-hospitalario.medical",
+        "path": "medical",
+        "permission": "subject.control-hospitalario.medical.read"
+      },
+      {
+        "id": "control-hospitalario.patient",
+        "path": "patient",
+        "permission": "subject.control-hospitalario.patient.read"
+      }
+    ]
+  },
+  "sin_sesion_status": 401
+}

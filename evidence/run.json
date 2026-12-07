@@ -1,0 +1,10 @@
+{
+  "feature": "control-hospitalario",
+  "action": "Launch con bun run local del commit 185c088 contra el núcleo del stack de pruebas (127.0.0.1:3191) en :3204; Doctor (GET /health y /manifest de la app); Drive de las filas de solo lectura del mapa de features/control-hospitalario.md; Cleanup con SIGTERM a dev-local",
+  "result": "Doctor pasa (health ok/ready, technicalId subject-control-hospitalario). subject-control-hospitalario.salud GET /health vía app :3204: HTTP 200; subject-control-hospitalario.paginas GET /pages vía núcleo /api/m (sesión interna semilla): HTTP 200 (sin sesión HTTP 401). Pasa.",
+  "artifacts": [
+    "evidence/control-hospitalario/doctor.json",
+    "evidence/control-hospitalario/salud.json",
+    "evidence/control-hospitalario/paginas.json"
+  ]
+}

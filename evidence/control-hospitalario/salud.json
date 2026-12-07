@@ -1,0 +1,15 @@
+{
+  "id": "subject-control-hospitalario.salud",
+  "ruta": "GET /health",
+  "esperado": "HTTP 200, `service: \"subject-control-hospitalario\"`",
+  "muta": "no",
+  "via": "app :3204",
+  "status": 200,
+  "ms": 0,
+  "body": {
+    "status": "ok",
+    "service": "subject-control-hospitalario",
+    "ready": true,
+    "time": "2026-12-07T00:41:58.209Z"
+  }
+}
