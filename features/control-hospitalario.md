@@ -30,7 +30,7 @@ está en `despliegue.md` del monorepo.
 | id | ruta | rol semilla | pasos | esperado | muta | receta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `subject-control-hospitalario.salud` | `/health` | ninguno | GET a la app en `:3204` | HTTP 200, `service: "subject-control-hospitalario"` | no | sin receta |
-| `subject-control-hospitalario.paginas` | `/pages` | ninguno | GET a la app en `:3204` | HTTP 200, los cuatro ids de página | no | sin receta |
+| `subject-control-hospitalario.paginas` | `/pages` | usuario interno con sesión | GET por el núcleo a `/api/m/subject-control-hospitalario/pages` con la sesión | HTTP 200, los cuatro ids de página; sin sesión 401 | no | sin receta |
 
 ## How to get to it (user POV)
 
@@ -44,7 +44,8 @@ Preconditions:
 - Doctor en 0. Si falta `subject-control-hospitalario`, la receta sale
   `omitida`.
 
-- **Abrir.** `GET /health` y `GET /pages` en `http://127.0.0.1:3204`; el
+- **Abrir.** `GET /health` en `http://127.0.0.1:3204` y `GET /pages` por el
+  núcleo (`/api/m/subject-control-hospitalario/pages`) con sesión interna; el
   resultado es el de las sub-features `salud` y `paginas`.
 - **Proof.** `evidence/control-hospitalario/`.
 
@@ -53,3 +54,5 @@ Preconditions:
 - Una receta de lectura que escribe sale en fallo aunque la pantalla se vea bien.
 - Sin base QA nombrada en esta ficha no corre ninguna receta que muta.
 - `omitida` no cuenta como probada.
+- `GET /pages` directo a `:3204` da 401 `missing identity headers`: el kit
+  pide las cabeceras de identidad que pone el núcleo. Se pide por el núcleo.
