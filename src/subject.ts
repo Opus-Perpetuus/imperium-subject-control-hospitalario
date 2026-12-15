@@ -5,10 +5,12 @@ import { kiosk_module } from "./modules/kiosk/kiosk.routes.ts";
 import { medical_module } from "./modules/medical/medical.routes.ts";
 import { patient_module } from "./modules/patient/patient.routes.ts";
 import { seed_demo } from "./seed.ts";
+import { CORONIUM_LOGO_ICON } from "./logo/coronium-logo.ts";
 
 export const SUBJECT = define_subject({
   id: "SUBJECT-control-hospitalario",
   name: "Control Hospitalario",
+  icon: CORONIUM_LOGO_ICON,
   version: pkg.version,
   image: `ghcr.io/opus-perpetuus/subject-control-hospitalario:${pkg.version}`,
   compat: { nox: ">=13.83.0", kit: "^13.0.0" },
